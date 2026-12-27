@@ -15,7 +15,7 @@
 <a class="skip-link" href="#main">Zum Inhalt wechseln</a>
 <header class="site-header" data-header="">
 <div class="container header-grid">
-<a aria-label="VideoCapingStudio Home" class="brand" href="/">
+<a aria-label="VideoCaptionStudio Home" class="brand" href="/">
 <picture><source srcset="/images/videocaptionstudio-logo.webp" type="image/webp"><img alt="VideoCaptionStudio Logo" decoding="async" height="32" src="/images/videocaptionstudio-logo.png" width="168"/></picture>
 </a>
 <nav aria-label="Primäre" class="site-nav">
@@ -35,90 +35,13 @@
 <main class="container prose" id="main">
 <header class="article-hero">
 <h1>Weiter zu CapCut</h1>
-<p class="lead">Unser CapCut Partnerangebot ist für <strong>USA, UK, Frankreich und Deutschland</strong>.</p>
-<p class="note" id="market-status">Überprüfen Sie Ihre Browsereinstellungen...</p>
+<p class="lead">Sie gelangen über unseren Partnerlink zur Website von CapCut.</p>
 </header>
 <div class="cta-row" id="cta-row">
 <a class="btn btn-primary" href="https://capcutaffiliateprogram.pxf.io/yq111D" id="continue-link" rel="noopener nofollow sponsored noreferrer" target="_blank">Weiter zu CapCut Pro</a>
 </div>
-<p class="microcopy"><a class="link-tiny" href="https://www.capcut.com/" rel="noopener nofollow noreferrer" target="_blank">Open CapCut (nicht-affiliate)</a></p>
-<section hidden="" id="market-picker">
-<h2>Bestätigen Sie Ihren Markt</h2>
-<p>Wenn Sie in einem förderungsberechtigten Land sind, wählen Sie es unten, um über unseren Partner-Link fortzusetzen.</p>
-<div class="cta-row">
-<button class="btn btn-secondary" data-market="US" type="button">USA</button>
-<button class="btn btn-secondary" data-market="GB" type="button">Vereinigtes Königreich</button>
-<button class="btn btn-secondary" data-market="FR" type="button">FR</button>
-<button class="btn btn-secondary" data-market="DE" type="button">DE</button>
-</div>
-</section>
+<p class="microcopy"><a class="link-tiny" href="https://www.capcut.com/" rel="noopener nofollow noreferrer" target="_blank">CapCut ohne Partnerlink öffnen</a></p>
 <p class="microcopy">Partner-Site — nicht offiziell. Wir können eine Provision zu qualifizierenden Einkäufen verdienen (ohne zusätzliche Kosten).</p>
 </main>
-<script>
-    (() => {
-      'use strict';
-
-      const AFFILIATE_URL = 'https://capcutaffiliateprogram.pxf.io/yq111D';
-      const CORE_MARKETS = new Set(['US','GB','FR','DE']);
-      const UTM_PARAMS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
-
-      const statusEl = document.getElementById('market-status');
-      const continueEl = document.getElementById('continue-link');
-      const ctaRowEl = document.getElementById('cta-row');
-      const pickerEl = document.getElementById('market-picker');
-
-      function appendUtm(url) {
-        try {
-          const base = new URL(url);
-          const cur = new URL(window.location.href);
-          UTM_PARAMS.forEach((k) => {
-            const v = cur.searchParams.get(k);
-            if (v) base.searchParams.set(k, v);
-          });
-          return base.toString();
-        } catch {
-          return url;
-        }
-      }
-
-      function guessCountryFromLang() {
-        const langs = Array.isArray(navigator.languages) && navigator.languages.length
-          ? navigator.languages
-          : [navigator.language || ''];
-
-        for (const lang of langs) {
-          const m = String(lang).match(/-([a-zA-Z]{2})$/);
-          if (m && m[1]) return m[1].toUpperCase();
-        }
-        return null;
-      }
-
-      const outbound = appendUtm(AFFILIATE_URL);
-      continueEl.href = outbound;
-
-      const guessed = guessCountryFromLang();
-      const isCore = guessed ? CORE_MARKETS.has(guessed) : false;
-
-      if (isCore) {
-        statusEl.textContent = `Detected market: ${guessed}. Redirecting…`;
-        window.setTimeout(() => { window.location.href = outbound; }, 700);
-      } else {
-        continueEl.hidden = true;
-        if (ctaRowEl) ctaRowEl.hidden = true;
-        statusEl.textContent = guessed
-          ? `Detected market: ${guessed}. The partner offer is intended for US, UK, FR, DE.`
-          : 'We could not detect your market. The partner offer is intended for US, UK, FR, DE.';
-        pickerEl.hidden = false;
-
-        pickerEl.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-market]');
-          if (!btn) return;
-          const market = btn.getAttribute('data-market');
-          if (!market || !CORE_MARKETS.has(market)) return;
-          window.location.href = outbound;
-        });
-      }
-    })();
-  </script>
 </body>
 </html>

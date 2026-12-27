@@ -35,90 +35,13 @@
 <main class="container prose" id="main">
 <header class="article-hero">
 <h1>Continuer vers CapCut</h1>
-<p class="lead">Notre offre partenaire CapCut est destinée aux marchés <strong>US, UK, France et Allemagne</strong>.</p>
-<p class="note" id="market-status">Vérification des paramètres du navigateur…</p>
+<p class="lead">Vous allez sur le site de CapCut par notre lien partenaire.</p>
 </header>
 <div class="cta-row" id="cta-row">
 <a class="btn btn-primary" href="https://capcutaffiliateprogram.pxf.io/yq111D" id="continue-link" rel="noopener nofollow sponsored noreferrer" target="_blank">Continuer vers CapCut Pro</a>
 </div>
-<p class="microcopy"><a class="link-tiny" href="https://www.capcut.com/" rel="noopener nofollow noreferrer" target="_blank">Ouvrir CapCut (sans affiliation)</a></p>
-<section hidden="" id="market-picker">
-<h2>Confirmer votre marché</h2>
-<p>Si vous êtes dans un pays éligible, sélectionnez‑le ci‑dessous pour continuer via notre lien partenaire.</p>
-<div class="cta-row">
-<button class="btn btn-secondary" data-market="US" type="button">US</button>
-<button class="btn btn-secondary" data-market="GB" type="button">UK</button>
-<button class="btn btn-secondary" data-market="FR" type="button">FR</button>
-<button class="btn btn-secondary" data-market="DE" type="button">DE</button>
-</div>
-</section>
+<p class="microcopy"><a class="link-tiny" href="https://www.capcut.com/" rel="noopener nofollow noreferrer" target="_blank">Ouvrir CapCut sans notre lien partenaire</a></p>
 <p class="microcopy">Site partenaire — non officiel. Nous pouvons percevoir une commission sur les achats éligibles (sans surcoût).</p>
 </main>
-<script>
-    (() => {
-      'use strict';
-
-      const AFFILIATE_URL = 'https://capcutaffiliateprogram.pxf.io/yq111D';
-      const CORE_MARKETS = new Set(['US','GB','FR','DE']);
-      const UTM_PARAMS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
-
-      const statusEl = document.getElementById('market-status');
-      const continueEl = document.getElementById('continue-link');
-      const ctaRowEl = document.getElementById('cta-row');
-      const pickerEl = document.getElementById('market-picker');
-
-      function appendUtm(url) {
-        try {
-          const base = new URL(url);
-          const cur = new URL(window.location.href);
-          UTM_PARAMS.forEach((k) => {
-            const v = cur.searchParams.get(k);
-            if (v) base.searchParams.set(k, v);
-          });
-          return base.toString();
-        } catch {
-          return url;
-        }
-      }
-
-      function guessCountryFromLang() {
-        const langs = Array.isArray(navigator.languages) && navigator.languages.length
-          ? navigator.languages
-          : [navigator.language || ''];
-
-        for (const lang of langs) {
-          const m = String(lang).match(/-([a-zA-Z]{2})$/);
-          if (m && m[1]) return m[1].toUpperCase();
-        }
-        return null;
-      }
-
-      const outbound = appendUtm(AFFILIATE_URL);
-      continueEl.href = outbound;
-
-      const guessed = guessCountryFromLang();
-      const isCore = guessed ? CORE_MARKETS.has(guessed) : false;
-
-      if (isCore) {
-        statusEl.textContent = `Marché détecté : ${guessed}. Redirection…`;
-        window.setTimeout(() => { window.location.href = outbound; }, 700);
-      } else {
-        continueEl.hidden = true;
-        if (ctaRowEl) ctaRowEl.hidden = true;
-        statusEl.textContent = guessed
-          ? `Marché détecté : ${guessed}. L’offre partenaire est destinée aux marchés US, UK, FR, DE.`
-          : 'Marché non détecté. L’offre partenaire est destinée aux marchés US, UK, FR, DE.';
-        pickerEl.hidden = false;
-
-        pickerEl.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-market]');
-          if (!btn) return;
-          const market = btn.getAttribute('data-market');
-          if (!market || !CORE_MARKETS.has(market)) return;
-          window.location.href = outbound;
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
