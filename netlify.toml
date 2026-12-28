@@ -48,13 +48,13 @@
       style-src 'self' 'unsafe-inline';
       img-src 'self' data: https: https://i.ytimg.com;
       media-src 'self' blob: https:;
-      connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com;
+      connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com;
       frame-src https://www.youtube-nocookie.com;
       upgrade-insecure-requests
     """
 
 	    # Helpful preconnects (single "Link" header with multiple values)
-	    Link = "<https://www.googletagmanager.com>; rel=preconnect; crossorigin, <https://www.google-analytics.com>; rel=preconnect; crossorigin, <https://i.ytimg.com>; rel=preconnect, <https://www.youtube-nocookie.com>; rel=preconnect; crossorigin"
+	    Link = "<https://i.ytimg.com>; rel=preconnect, <https://www.youtube-nocookie.com>; rel=preconnect; crossorigin"
 
 # -------- Long-term immutable cache for static assets
 [[headers]]

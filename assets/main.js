@@ -123,8 +123,10 @@
 
     Array.from(frag.querySelectorAll('script')).forEach(s => {
       const sc = document.createElement('script');
-      if (s.src) { sc.async = true; sc.src = s.src; }
-      else { sc.textContent = s.textContent; }
+      if (!s.src) return;
+ sc.async = true; sc.src = s.src;
+ gtag('js', new Date());
+ gtag('config', new URL(s.src).searchParams.get('id'), { anonymize_ip: true });
       document.head.appendChild(sc);
     });
   }
