@@ -394,18 +394,35 @@ summary::-webkit-details-marker { display: none; }
 /* ----------------------------- */
 .yt-lite {
   position: relative; overflow: hidden; border-radius: var(--r-lg);
-  background: #000; aspect-ratio: 16/9; box-shadow: var(--shadow-1);
-  cursor: pointer;
+  background: var(--bg-elev); aspect-ratio: 16/9; box-shadow: var(--shadow-1);
 }
-.yt-lite .yt-thumb { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.yt-lite iframe, .yt-lite .yt-thumb, .yt-lite .yt-play {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+.yt-lite .yt-thumb { object-fit: cover; }
+.yt-lite:is(:lang(fr),:lang(en)) .yt-thumb { object-position: left top; transform-origin: left top; transform: scale(2.1); }
 .yt-lite .yt-play {
-  position: absolute; inset: auto 50% 50% auto; transform: translate(50%, 50%);
-  border: 0; border-radius: 999px; width: 64px; height: 64px;
-  background: rgba(255,255,255,.92); color: #000;
-  font-size: 1.25rem; font-weight: 800; display: grid; place-items: center;
-  box-shadow: var(--shadow-2);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 12px; padding: 8px; background: transparent; color: white; cursor: pointer;
+  font: 600 16px/1.35 system-ui, sans-serif; text-align: center;
 }
-.yt-lite:focus-visible .yt-play { box-shadow: var(--shadow-focus); }
+/* Cover the two rows of English effect names in the cropped preview. */
+.yt-lite:is(:lang(de), :lang(es)) .yt-thumb {
+  object-position: left top; transform-origin: 13.28% 25%; transform: scale(3);
+}
+.yt-lite:is(:lang(de), :lang(es)) .yt-play {
+  background-image: linear-gradient(transparent 35%, var(--bg-elev) 36% 44%, transparent 46% 80%, var(--bg-elev) 81% 89%, transparent 91%);
+}
+.yt-lite .yt-play span:first-child {
+  display: grid; place-items: center; width: 56px; height: 56px;
+  background: white; color: var(--bg); border-radius: 50%; font-size: 24px;
+}
+.yt-lite .yt-play span:last-child {
+  padding: 6px 12px; background: var(--bg); border-radius: 8px;
+}
+.yt-lite .yt-play:focus-visible {
+  outline: 3px solid white; outline-offset: -6px; box-shadow: inset 0 0 0 9px var(--bg);
+}
 
 /* ----------------------------- */
 /* 11) Footer                    */

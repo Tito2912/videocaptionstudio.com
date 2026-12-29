@@ -288,8 +288,6 @@
 
     $$('.yt-lite').forEach((wrap) => {
       const vid = wrap.getAttribute('data-video-id');
-      wrap.setAttribute('role', 'button');
-      wrap.setAttribute('tabindex', '0');
 
       const play = () => {
         if (wrap.classList.contains('is-playing')) return;
@@ -304,7 +302,7 @@
           modestbranding: '1'
         });
         iframe.src = `https://www.youtube-nocookie.com/embed/${vid}?${params.toString()}`;
-        iframe.title = 'YouTube video player';
+        iframe.title = wrap.dataset.videoTitle;
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         iframe.allowFullscreen = true;
         iframe.width = '560';
@@ -316,6 +314,7 @@
         // Replace placeholder
         wrap.innerHTML = '';
         wrap.appendChild(iframe);
+        iframe.focus({ preventScroll: true });
 
         // Track start immediately
         try { gtag('event', 'video_start', { video_platform: 'youtube', video_id: vid }); } catch {}
@@ -338,10 +337,7 @@
         });
       };
 
-      wrap.addEventListener('click', play);
-      wrap.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
-      });
+      wrap.querySelector('.yt-play').addEventListener('click', play);
 
       if (io) io.observe(wrap);
     });

@@ -53,9 +53,6 @@
       upgrade-insecure-requests
     """
 
-	    # Helpful preconnects (single "Link" header with multiple values)
-	    Link = "<https://i.ytimg.com>; rel=preconnect, <https://www.youtube-nocookie.com>; rel=preconnect; crossorigin"
-
 # -------- Long-term immutable cache for static assets
 [[headers]]
   for = "/assets/*"
